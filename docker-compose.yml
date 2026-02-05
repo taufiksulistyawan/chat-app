@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  chat-app:
+    image: chat-app
+    container_name: chat-app
+    restart: unless-stopped
+
+    ports:
+      - "3001:3001"
+
+    volumes:
+      - ./uploads:/app/uploads
+      - ./db.sqlite:/app/db.sqlite
+
+    environment:
+      - NODE_ENV=production
+
